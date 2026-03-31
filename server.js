@@ -10,7 +10,7 @@ const accessLogStream = fs.createWriteStream(path.join(__dirname, 'access.log'),
 const accessLogStreamError = fs.createWriteStream(path.join(__dirname, 'error.log'), { flags: 'a' })
 
 
-app.get('/', morgan('combined', { stream: accessLogStream }), function (req, res) {
+app.get('/', morgan('combined', { stream: accessLogStream }), (req, res) => {
   res.send('hello, world!')
 })
 
